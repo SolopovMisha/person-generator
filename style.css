@@ -1,0 +1,89 @@
+.result {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.character-card {
+    width: calc(25% - 10px);
+    box-sizing: border-box;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.content_main {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.gender {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.gender__text_man,
+.gender__text_woman {
+    position: relative;
+    left: 0;
+    transform: none;
+}
+
+.gender__text_woman {
+    display: none;
+}
+
+.gender-switch:checked ~ .gender__text_man {
+    display: none;
+}
+
+.gender-switch:checked ~ .gender__text_woman {
+    display: inline;
+}
+
+.gender-switch {
+    width: 60px;
+    height: 20px;
+    cursor: pointer;
+    box-sizing: border-box;
+    margin: 0;
+    position: relative;
+}
+
+.gender-switch::before {
+    content: "";
+    display: block;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    background-color: #249be5;
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+.gender-switch::after {
+    content: "";
+    display: block;
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    top: 1px;
+    left: 1px;
+    border-radius: 50%;
+    background-color: white;
+    transition: 0.5s;
+}
+
+.gender-switch:checked::before {
+    background-color: #ff69b4;
+}
+
+.gender-switch:checked::after {
+    margin-left: 40px;
+}
